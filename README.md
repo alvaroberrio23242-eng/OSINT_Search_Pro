@@ -1,5 +1,7 @@
 # 🛰️ OSINT Search Pro
 
+[![CI](https://github.com/alvaroberrio23242-eng/OSINT_Search_Pro/actions/workflows/ci.yml/badge.svg)](https://github.com/alvaroberrio23242-eng/OSINT_Search_Pro/actions/workflows/ci.yml)
+
 **Plataforma de Inteligencia de Fuentes Abiertas (OSINT)** construida con Flask. Un único cuadro de búsqueda con detección automática de tipo, agregación de motores gratuitos y módulos especializados de reconocimiento — todo con datos ya públicos.
 
 ![status](https://img.shields.io/badge/status-active-37d67a)
