@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>`
               : `<div class="result-item">
                   <div class="url">${OSP.Render.esc(r.url)}</div>
-                  <div class="title"><a href="${OSP.Render.esc(r.url)}" target="_blank" rel="noopener">${OSP.Render.esc(r.titulo)}</a></div>
+                  <div class="title"><a href="${OSP.Render.safeUrl(r.url)}" target="_blank" rel="noopener">${OSP.Render.esc(r.titulo)}</a></div>
                   <div class="desc">${OSP.Render.esc(r.descripcion)}</div>
                 </div>`
           )
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const chips = lista
       .map(
         (e) =>
-          `<a href="${OSP.Render.esc(e.url)}" target="_blank" rel="noopener" class="badge" style="margin:4px 6px 4px 0;">${OSP.Render.esc(e.nombre)} ↗</a>`
+          `<a href="${OSP.Render.safeUrl(e.url)}" target="_blank" rel="noopener" class="badge" style="margin:4px 6px 4px 0;">${OSP.Render.esc(e.nombre)} ↗</a>`
       )
       .join("");
     return `<div style="margin-bottom:14px;"><div class="text-dim" style="margin-bottom:6px;font-size:.85em;">${titulo}</div>${chips}</div>`;
@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return `<tr>
             <td>${OSP.Render.esc(p.plataforma)}</td>
             <td>${estado}</td>
-            <td><a href="${OSP.Render.esc(p.url)}" target="_blank" rel="noopener">${OSP.Render.esc(p.url)}</a></td>
+            <td><a href="${OSP.Render.safeUrl(p.url)}" target="_blank" rel="noopener">${OSP.Render.esc(p.url)}</a></td>
           </tr>`;
         })
         .join("");

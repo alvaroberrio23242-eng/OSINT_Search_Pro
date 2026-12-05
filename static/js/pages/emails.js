@@ -19,13 +19,13 @@ document.addEventListener("DOMContentLoaded", () => {
         : `<p class="text-dim">${OSP.Render.esc(data.mx.error || "Sin registros MX.")}</p>`;
 
       const gravatarImg = data.gravatar.existe
-        ? `<img src="${OSP.Render.esc(data.gravatar.avatar_url)}" alt="avatar" style="width:64px;height:64px;border-radius:8px;border:1px solid var(--line-strong);">`
+        ? `<img src="${OSP.Render.safeUrl(data.gravatar.avatar_url)}" alt="avatar" style="width:64px;height:64px;border-radius:8px;border:1px solid var(--line-strong);">`
         : `<div class="text-dim">Sin avatar público en Gravatar.</div>`;
 
       const githubRows = (data.github.resultados || [])
         .map(
           (u) =>
-            `<tr><td><img src="${OSP.Render.esc(u.avatar)}" style="width:22px;height:22px;border-radius:4px;vertical-align:middle;margin-right:6px;">${OSP.Render.esc(u.usuario)}</td><td><a href="${OSP.Render.esc(u.perfil)}" target="_blank" rel="noopener">${OSP.Render.esc(u.perfil)}</a></td></tr>`
+            `<tr><td><img src="${OSP.Render.safeUrl(u.avatar)}" style="width:22px;height:22px;border-radius:4px;vertical-align:middle;margin-right:6px;">${OSP.Render.esc(u.usuario)}</td><td><a href="${OSP.Render.safeUrl(u.perfil)}" target="_blank" rel="noopener">${OSP.Render.esc(u.perfil)}</a></td></tr>`
         )
         .join("");
 

@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const texto = $("qr-text").value;
     if (!texto) return;
     const data = await OSP.Api.tools.qr(texto, 260);
-    $("qr-out").innerHTML = `<img src="${OSP.Render.esc(data.url)}" alt="QR" style="border-radius:8px;border:1px solid var(--line-strong);">`;
+    $("qr-out").innerHTML = `<img src="${OSP.Render.safeUrl(data.url)}" alt="QR" style="border-radius:8px;border:1px solid var(--line-strong);">`;
   });
 
   // ---------- Password generator ----------

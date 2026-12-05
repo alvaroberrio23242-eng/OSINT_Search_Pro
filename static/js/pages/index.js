@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>`
               : `<div class="result-item">
                   <div class="url">${OSP.Render.esc(r.url)}</div>
-                  <div class="title"><a href="${OSP.Render.esc(r.url)}" target="_blank" rel="noopener">${OSP.Render.esc(r.titulo)}</a></div>
+                  <div class="title"><a href="${OSP.Render.safeUrl(r.url)}" target="_blank" rel="noopener">${OSP.Render.esc(r.titulo)}</a></div>
                   <div class="desc">${OSP.Render.esc(r.descripcion)}</div>
                 </div>`
           )

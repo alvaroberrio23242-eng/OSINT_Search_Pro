@@ -6,7 +6,14 @@ OSP.Render = (() => {
     return String(str)
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;");
+      .replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("\u0027", "&#39;");
+  }
+
+  function safeUrl(u) {
+    try {
+      const x = new URL(String(u), window.location.origin);
+      return (x.protocol === "http:" || x.protocol === "https:") ? esc(x.href) : "#";
+    } catch (e) { return "#"; }
   }
 
   function kvTable(obj) {
@@ -47,7 +54,7 @@ OSP.Render = (() => {
     return `<div class="empty-state">${icon || ""}<p>${esc(mensaje)}</p></div>`;
   }
 
-  return { esc, kvTable, consoleLog, badge, skeleton, emptyState };
+  return { esc, safeUrl, kvTable, consoleLog, badge, skeleton, emptyState };
 })();
 
 window.OSP = OSP;
