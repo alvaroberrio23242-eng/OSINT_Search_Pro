@@ -81,7 +81,7 @@ Patrón **MVC ligero**: `controllers` (rutas) → `services` (lógica de negocio
 ## 🚀 Instalación
 
 ```bash
-git clone https://github.com/tu-usuario/OSINT_Search_Pro.git
+git clone https://github.com/alvaroberrio23242-eng/OSINT_Search_Pro.git
 cd OSINT_Search_Pro
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
